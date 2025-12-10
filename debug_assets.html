@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background: #333;
+            color: white;
+        }
+
+        .container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 50px;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(8, 128px);
+            /* 8 cols of 128px = 1024px */
+            grid-template-rows: repeat(8, 128px);
+            pointer-events: none;
+        }
+
+        .cell {
+            border: 1px solid rgba(255, 0, 0, 0.5);
+            color: yellow;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 1px 1px 0 #000;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        function createGrid() {
+            const overlays = document.querySelectorAll('.grid-overlay');
+            overlays.forEach(overlay => {
+                for (let i = 0; i < 64; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.innerText = i;
+                    overlay.appendChild(cell);
+                }
+            });
+        }
+        window.onload = createGrid;
+    </script>
+
+    <h1>Tiles (Find the Index)</h1>
+    <div class="container">
+        <img src="./public/assets/tiles.png" width="1024" height="1024">
+        <div class="grid-overlay"></div>
+    </div>
+
+    <h1>Items (Find the Index)</h1>
+    <div class="container">
+        <img src="./public/assets/items.png" width="1024" height="1024">
+        <div class="grid-overlay"></div>
+    </div>
+</body>
+
+</html>

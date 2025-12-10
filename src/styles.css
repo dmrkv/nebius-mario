@@ -1,0 +1,159 @@
+:root {
+    --nebius-lime: #DAFF33;
+    --nebius-black: #052B42;
+    /* Deep Blue from palette acting as black/dark */
+    --nebius-blue: #005043;
+    /* Adjusted slightly or purely from palette if needed. Using Deep Blue directly: #052B42 */
+    --nebius-sky: #F0F8FF;
+    /* Light Blue */
+    --nebius-violet: #5D52F6;
+    --font-main: 'Outfit', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--nebius-black);
+    color: var(--nebius-lime);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    box-shadow: 0 0 50px rgba(218, 255, 51, 0.2);
+    border: 4px solid var(--nebius-lime);
+}
+
+canvas {
+    display: block;
+    background: linear-gradient(to bottom, #F0F8FF, #C1C1FF);
+    /* Gradient inspired by image */
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#help-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--nebius-lime);
+    color: var(--nebius-black);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.2s;
+}
+
+#help-btn:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#help-modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 43, 66, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: var(--nebius-black);
+    border: 2px solid var(--nebius-lime);
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: var(--nebius-lime);
+    margin-top: 0;
+}
+
+.modal-content ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.modal-content li {
+    margin: 10px 0;
+    font-size: 1.2rem;
+}
+
+kbd {
+    background: var(--nebius-violet);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+}
+
+#close-help {
+    margin-top: 20px;
+    background: var(--nebius-lime);
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+#message-overlay {
+    position: absolute;
+    top: 30%;
+    width: 100%;
+    text-align: center;
+    font-size: 4rem;
+    /* Larger */
+    font-weight: bold;
+    color: var(--nebius-violet);
+    text-shadow: 3px 3px 0px var(--nebius-lime);
+    pointer-events: none;
+    animation: popIn 0.5s ease-out forwards;
+    /* Keep final state until hidden */
+    z-index: 100;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

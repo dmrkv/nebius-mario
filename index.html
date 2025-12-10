@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nebius Mario</title>
+    <link rel="stylesheet" href="./src/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./public/assets/favicon.png">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            <button id="help-btn">?</button>
+            <div id="help-modal" class="hidden">
+                <div class="modal-content">
+                    <h2>Controls</h2>
+                    <ul>
+                        <li><kbd>WASD</kbd> / <kbd>Arrows</kbd> : Move</li>
+                        <li><kbd>Space</kbd> : Jump</li>
+                        <li><kbd>R</kbd> : Restart Level</li>
+                        <li><kbd>M</kbd> : Mute/Unmute</li>
+                    </ul>
+                    <button id="close-help">Close</button>
+                </div>
+            </div>
+            <div id="message-overlay" class="hidden"></div>
+            <div id="loading-indicator"
+                style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); color: #DAFF33; font-size: 24px; font-weight: bold;">
+                Loading...</div>
+        </div>
+    </div>
+    <script>
+        window.onerror = function (msg, url, line, col, error) {
+            const div = document.createElement('div');
+            div.style.position = 'fixed';
+            div.style.top = '0';
+            div.style.left = '0';
+            div.style.width = '100%';
+            div.style.background = 'rgba(255, 0, 0, 0.8)';
+            div.style.color = 'white';
+            div.style.padding = '10px';
+            div.style.zIndex = '9999';
+            div.innerText = 'Error: ' + msg + '\n' + (error ? error.stack : '');
+            document.body.appendChild(div);
+            return false;
+        };
+        // Also catch promise rejections
+        window.onunhandledrejection = function (event) {
+            const div = document.createElement('div');
+            div.style.position = 'fixed';
+            div.style.top = '50px';
+            div.style.left = '0';
+            div.style.width = '100%';
+            div.style.background = 'rgba(255, 165, 0, 0.8)';
+            div.style.color = 'white';
+            div.style.padding = '10px';
+            div.style.zIndex = '9999';
+            div.innerText = 'Promise Rejection: ' + event.reason;
+            document.body.appendChild(div);
+        };
+    </script>
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
